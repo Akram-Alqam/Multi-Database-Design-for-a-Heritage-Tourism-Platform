@@ -1,0 +1,92 @@
+
+> heritage-redis@1.0.0 demo
+> node redis/redis_demo.js
+
+Connected to Redis successfully!
+
+====================================
+HERITAGE TOURISM PLATFORM
+REDIS IMPLEMENTATION - MASA AMRO
+====================================
+
+--- 1. SESSION CRUD ---
+CREATE: a95b60d5-baa0-4eb1-9ee9-fa7ca9fc4051
+READ: { visitor_id: 'visitor_001', login_at: '2026-12-14T13:51:27.375Z' }
+UPDATE: {
+  visitor_id: 'visitor_001',
+  login_at: '2026-12-14T13:51:27.375Z',
+  preferred_language: 'Arabic'
+}
+TTL: 1800 seconds
+DELETE: Session removed
+
+--- 2. TTL EXPIRATION ---
+Temporary session created
+Session expired automatically
+
+--- 3. SITE CACHING ---
+First request: {
+  source: 'CACHE MISS',
+  data: {
+    site_id: 'site_001',
+    name: 'Church of the Nativity',
+    city: 'Bethlehem',
+    rating: 4.8
+  }
+}
+Second request: {
+  source: 'CACHE HIT',
+  data: {
+    site_id: 'site_001',
+    name: 'Church of the Nativity',
+    city: 'Bethlehem',
+    rating: 4.8
+  }
+}
+Source reads: 1
+
+--- 4. CACHE INVALIDATION ---
+Updated site: {
+  source: 'CACHE MISS',
+  data: {
+    site_id: 'site_001',
+    name: 'Church of the Nativity',
+    city: 'Bethlehem',
+    rating: 4.9
+  }
+}
+
+--- 5. TOUR CACHING ---
+┌─────────┬────────────┬───────────────────────────┐
+│ (index) │ tour_id    │ name                      │
+├─────────┼────────────┼───────────────────────────┤
+│ 0       │ 'tour_001' │ 'Bethlehem Heritage Tour' │
+│ 1       │ 'tour_002' │ 'Old City Walking Tour'   │
+└─────────┴────────────┴───────────────────────────┘
+
+--- 6. SET DIFFERENCE ---
+Visited sites: [ 'site_001', 'site_002' ]
+Recommended unvisited sites: [ 'site_003', 'site_004', 'site_005' ]
+
+--- 7. MOST VISITED SITES ---
+┌─────────┬────────────┬────────┐
+│ (index) │ site_id    │ visits │
+├─────────┼────────────┼────────┤
+│ 0       │ 'site_001' │ 3      │
+│ 1       │ 'site_002' │ 2      │
+│ 2       │ 'site_003' │ 1      │
+└─────────┴────────────┴────────┘
+
+--- 8. ANALYTICS CACHE ---
+First analytics request: {
+  source: 'CACHE MISS',
+  data: { site_id: 'site_001', total_visits: 120, average_rating: 4.8 }
+}
+Second analytics request: {
+  source: 'CACHE HIT',
+  data: { site_id: 'site_001', total_visits: 120, average_rating: 4.8 }
+}
+
+====================================
+ALL DEMO TESTS PASSED SUCCESSFULLY
+====================================
