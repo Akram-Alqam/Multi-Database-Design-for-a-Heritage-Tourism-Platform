@@ -1,0 +1,16 @@
+{
+  "name": "heritage-cassandra",
+  "version": "1.0.0",
+  "description": "Visit analytics for the heritage tourism platform using Apache Cassandra",
+  "main": "src/visits.js",
+  "scripts": {
+  "setup": "node scripts/setup-schema.js",
+  "reset": "node scripts/setup-schema.js --reset",
+  "seed": "node scripts/seed.js",
+  "analytics": "node scripts/test-analytics.js"
+},
+  "license": "ISC",
+  "dependencies": {
+    "cassandra-driver": "^4.10.0"
+  }
+}
