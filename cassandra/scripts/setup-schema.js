@@ -8,9 +8,8 @@ const client = new cassandra.Client({
 });
 
 function readStatements() {
-    const file = path.join(__dirname, '..', 'db', 'schema.cql');
-
-    return fs.readFileSync(file, 'utf8')
+    const files = ['schema.cql', 'schema-analytics.cql'];
+    return files.map(name => fs.readFileSync(path.join(__dirname, '..', 'db', name), 'utf8')).join('\n').replace(/^\s*--.*$/gm, '')
         .split(';')
         .map(statement => statement.trim())
         .filter(Boolean);

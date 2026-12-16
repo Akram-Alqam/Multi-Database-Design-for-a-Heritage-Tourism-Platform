@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discover Palestine — Heritage Atlas</title><link rel="stylesheet" href="/styles.css?v=49">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" defer></script><script src="/app.js?v=50" defer></script></head><body>
+<header><a class="brand" href="#home"><span>✳</span> Discover<br>Palestine.</a><nav><a href="#explore">Explore</a><a href="#technology">Technology</a></nav><span id="mode" class="pill">Connecting…</span></header>
+<main id="home"><section class="hero"><div class="hero-copy"><p class="eyebrow">THE HERITAGE ATLAS / PALESTINE</p><h1>Every place<br>has a <em>story.</em></h1><p>Discover historic streets, sacred landmarks and ancient landscapes. One heritage platform powered by four connected databases.</p><a class="primary" href="#explore">Explore destinations ↗</a></div><div class="hero-art"><svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="stone" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H80M0 40H80M40 0V40" stroke="#d4ba83" stroke-opacity=".12" fill="none"/></pattern></defs><rect width="600" height="480" fill="#29483b"/><circle cx="440" cy="110" r="84" fill="#c5a46d"/><path d="M0 290L155 163 278 280 400 182 600 298V480H0Z" fill="#58735c"/><path d="M0 350Q120 250 235 335T600 295V480H0Z" fill="#385642"/><path d="M0 402Q220 281 600 390V480H0Z" fill="#213c32"/><g fill="#b9a47d"><path d="M40 430V240H105V220H160V430Z"/><path d="M180 430V180H210V150H253V180H280V430Z"/><path d="M305 430V268H380V240H450V430Z"/><path d="M465 430V310H555V430Z"/></g><g fill="#213c32"><path d="M75 430V330Q100 290 125 330V430Z"/><path d="M208 430V275Q231 237 254 275V430Z"/><path d="M345 430V345Q375 295 405 345V430Z"/><path d="M490 430V365Q510 330 530 365V430Z"/></g><rect width="600" height="480" fill="url(#stone)"/><path d="M0 450Q150 360 300 430T600 370" fill="none" stroke="#e0c997" stroke-dasharray="5 7" stroke-width="1.5"/></svg><small>01 / HERITAGE & TECHNOLOGY<br>Architectural illustration</small></div></section>
+<section class="metrics"><div><b id="siteCount">—</b> Heritage sites</div><div><b id="cityCount">—</b> Historic cities</div><div><b>04</b> Database technologies</div></section>
+<section id="explore" class="section"><div class="section-head"><div><p class="eyebrow">01 / EXPLORE</p><h2>Find your next story.</h2></div><p>Explore the team's shared heritage dataset.<br>Select a destination to view connected data.</p></div><div class="filters"><input id="search" type="search" placeholder="Search sites, cities, categories…" aria-label="Search destinations"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="city" aria-label="City"><option value="">All cities</option></select></div><p id="error" role="alert"></p><div id="cards" class="cards" aria-live="polite"></div></section>
+
+<section id="map" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">02 / INTERACTIVE HERITAGE MAP</p>
+      <h2>Explore Palestine.</h2>
+    </div>
+    <p>Discover heritage destinations across Palestine.</p>
+  </div>
+  <div id="heritageMap" style="height:480px;background:#e8e5d9;border:1px solid #c5a46d;border-radius:12px;"></div>
+</section>
+
+<section id="touristGuide" class="section">
+  <p class="eyebrow">03 / SMART TOURIST GUIDE</p>
+  <h2>Your personal heritage guide.</h2>
+
+  <div class="guide-box">
+    <div class="guide-header">
+      <strong>✦ Palestine Heritage Assistant</strong>
+      <small>Tourism & Heritage</small>
+    </div>
+
+    <div id="guideMessages" class="guide-messages">
+      <div class="guide-message">
+        أهلاً وسهلاً! أنا مرشدك السياحي لاستكشاف فلسطين.
+        <br>
+        Welcome! How can I help you explore Palestine?
+      </div>
+    </div>
+
+    <div class="guide-input">
+      <input id="guideQuestion"
+        placeholder="Ask me anything about heritage sites..."
+        aria-label="Ask the tourist guide">
+      <button id="guideSend" class="primary">Send ↗</button>
+    </div>
+  </div>
+</section>
+
+<section id="myJourney" class="section">
+ <p class="eyebrow">04 / PERSONALIZED EXPERIENCE</p>
+ <h2>My Palestine Journey.</h2>
+ <p class="muted">Explore more. Make every destination count.</p>
+
+ <div class="journey-box">
+  <div class="journey-header">
+   <strong>Your heritage journey</strong>
+   <select id="journeyVisitor">
+    <option value="DEMO1">Demo Visitor 1</option>
+    <option value="DEMO2">Demo Visitor 2</option>
+    <option value="DEMO3">Demo Visitor 3</option>
+   </select>
+  </div>
+
+  <div id="journeySummary"></div>
+  <p id="journeyStatus" class="muted" role="status"></p>
+  <div id="journeySites"></div>
+
+  <h3>Popular destinations</h3>
+  <div id="journeyPopular"></div>
+
+  <p class="muted">Powered by Redis Sets & Sorted Sets</p>
+ </div>
+</section>
+<section id="technology" class="section technology"><p class="eyebrow">05 / POLYGLOT PERSISTENCE</p><h2>One experience. Four databases.</h2><div class="dbs"><article><b style="color:#268548">MongoDB</b><p>Site details & reviews</p></article><article><b style="color:#168a9e">Neo4j</b><p>Connected recommendations</p></article><article><b style="color:#3569a8">Cassandra</b><p>Tourism analytics</p></article><article><b style="color:#b72e36">Redis</b><p>Integrated page cache</p></article></div></section></main><footer>DISCOVER PALESTINE © 2026 <span>Academic prototype · NoSQL Systems</span></footer>
+<dialog id="details"><div class="dialog-head"><p class="eyebrow">DESTINATION / DATA EXPLORER</p><button id="close" aria-label="Close">✕</button></div><div id="detailBody" aria-live="polite"></div></dialog></body></html>

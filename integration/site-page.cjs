@@ -6,7 +6,7 @@ const { createClient } = require('redis');
 const MONGO_DB = 'HeritageTourismDB';
 const MONTH = '2026-12';
 
-const mongo = new MongoClient('mongodb://127.0.0.1:27017');
+const mongo = new MongoClient(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017', {serverSelectionTimeoutMS:5000});
 
 const graph = neo4j.driver(
     process.env.NEO4J_URI || 'bolt://127.0.0.1:7687',
@@ -88,7 +88,7 @@ async function getGraphContext(siteId) {
 
 async function getAnalytics(siteId) {
     dbCalls++;
-    const stats = { visits: null, rating: null, reviews: 0, lead: null };
+    const stats = { visits: null, rating: null, reviews: 0, lead: null, available: true };
 
     try {
         const visits = await cassandra.execute(
@@ -116,6 +116,7 @@ async function getAnalytics(siteId) {
             stats.lead = Number((days.reduce((a, b) => a + b, 0) / days.length).toFixed(1));
         }
     } catch (error) {
+        stats.available = false;
         console.warn('   (Cassandra:', error.message, ')');
     }
 
@@ -136,7 +137,7 @@ async function getSitePage(db, siteId) {
     ]);
 
     const page = { site_id: siteId, details, reviews, graph: graphContext, analytics };
-    await redis.set(cacheKey(siteId), JSON.stringify(page), { EX: 300 });
+    if (details && analytics.available !== false) await redis.set(cacheKey(siteId), JSON.stringify(page), { EX: 300 });
 
     return { source: 'CACHE MISS', data: page };
 }
@@ -216,4 +217,12 @@ async function run() {
     }
 }
 
-run();
+async function connectAll() {
+    await mongo.connect(); await graph.verifyConnectivity(); await cassandra.connect(); await redis.connect();
+    return mongo.db(MONGO_DB);
+}
+async function closeAll() {
+    await Promise.allSettled([mongo.close(), graph.close(), cassandra.shutdown(), redis.isOpen ? redis.quit() : Promise.resolve()]);
+}
+module.exports = { connectAll, closeAll, getSitePage, clearSiteCache: id => redis.del(cacheKey(id)), MONTH };
+if (require.main === module) run();
